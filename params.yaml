@@ -1,0 +1,54 @@
+# Settings for the MP192 pipeline. Read by src/mp192/config.py with yaml.safe_load.
+group_id: "G124"
+problem_id: "MP192"
+
+paths:
+  train: data/raw/train.csv
+  later: data/raw/later.csv
+  holdout: data/raw/holdout_features.csv
+  model: models/model.joblib
+  predictions: predictions/holdout_predictions.csv
+  reports_dir: reports
+  findings: reports/findings.yaml
+
+columns:
+  target: yield_qtl_per_acre
+  date: date
+  id: record_id
+  numeric: [rainfall_mm, fertilizer_kg, sowing_delay_days, irrigation_count, soil_ph, farm_acres]
+  categorical: [seed_variety, tehsil]
+  group: tehsil
+
+# Cleaning rules. The values below were FOUND by src/mp192/data_checks.py
+# (run `python -m mp192.data_checks`), they are not guesses.
+cleaning:
+  leaking_column: yield_from_mandi_receipt
+  unit_mixup: {column: fertilizer_kg, group_value: Tehsil South, factor: 1000}
+  stuck_sensor: {column: sowing_delay_days, start_date: "2026-04-20", end_date: "2026-05-09"}
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: mp192-wheat-yield
+  registered_model_name: mp192-wheat-yield-model
+  alias: champion
+
+training:
+  seed: 42
+  valid_fraction: 0.2        # last 20% (by date) of cleaned train is the validation set
+  # every entry is one MLflow run
+  candidates:
+    - {name: ridge_a0.1, kind: ridge, alpha: 0.1}
+    - {name: ridge_a1, kind: ridge, alpha: 1.0}
+    - {name: ridge_a10, kind: ridge, alpha: 10.0}
+    - {name: ridge_poly2_a0.1, kind: ridge, alpha: 0.1, acres_degree: 2}
+    - {name: ridge_poly2_a1, kind: ridge, alpha: 1.0, acres_degree: 2}
+    - {name: ridge_poly3_a1, kind: ridge, alpha: 1.0, acres_degree: 3}
+    - {name: gbr_d2, kind: gbr, n_estimators: 200, max_depth: 2, learning_rate: 0.05}
+    - {name: rf_leaf3, kind: rf, n_estimators: 200, min_samples_leaf: 3}
+
+monitoring:
+  psi_bins: 10
+  retrain_fraction: 0.7      # first 70% of later.csv (by date) goes into v2
+  promote_if_mae_drop: 0.10  # promote v2 only if MAE is at least 10% lower
+  # v2 gives each row of later.csv this weight (train rows = 1). Chosen on the first 70% only.
+  recent_weight_grid: [1, 3, 5, 10, 20, 50, 100]

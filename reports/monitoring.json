@@ -1,0 +1,18 @@
+{
+  "psi": {
+    "rainfall_mm": 0.0274,
+    "fertilizer_kg": 0.0372,
+    "sowing_delay_days": 0.0216,
+    "irrigation_count": 0.0118,
+    "soil_ph": 0.0617,
+    "farm_acres": 3.3737
+  },
+  "most_drifted_feature": "farm_acres",
+  "mae_by_group": {
+    "Tehsil North": 5.2175,
+    "Tehsil South": 0.6204,
+    "Tehsil West": 0.6559
+  },
+  "worst_served_group": "Tehsil North",
+  "mae_v1_on_later": 1.9808
+}

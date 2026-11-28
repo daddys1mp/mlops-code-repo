@@ -1,0 +1,12 @@
+{
+  "n_check_rows": 90,
+  "n_v2_extra_rows": 210,
+  "mae_v1_on_check": 2.0687,
+  "mae_v2_on_check": 0.886,
+  "improvement_pct": 57.17,
+  "later_row_weight": 100,
+  "decision": "promote",
+  "v2_run_id": "429649aec712439687c19d46eacd0d45",
+  "v2_version": 2,
+  "champion_version": 2
+}

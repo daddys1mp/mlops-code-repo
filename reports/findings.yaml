@@ -1,0 +1,55 @@
+# MP192 findings - every value below is produced by code in src/mp192/
+# (data_checks.py, train.py, monitor.py, retrain.py). Re-create with: python -m mp192.findings
+group_id: G124
+problem_id: MP192
+data_issues:
+  leaking_column:
+    present: true
+    column: yield_from_mandi_receipt
+  unit_mixup:
+    present: true
+    column: fertilizer_kg
+    group_value: Tehsil South
+    factor: 1000
+  sentinel_value:
+    present: false
+    column: null
+    value: null
+    count: null
+  duplicate_rows:
+    present: true
+    count: 40
+  stuck_sensor:
+    present: true
+    column: sowing_delay_days
+    start_date: '2026-04-20'
+    end_date: '2026-05-09'
+  target_typos:
+    present: false
+    count: null
+  spelling_variants:
+    present: false
+    column: null
+    true_levels: null
+tracking:
+  experiment_name: mp192-wheat-yield
+  best_run_id: 6b23f0258c134ca2aa4b15f89cac578e
+  registered_model_name: mp192-wheat-yield-model
+  champion_version: 2
+monitoring:
+  psi:
+    rainfall_mm: 0.0274
+    fertilizer_kg: 0.0372
+    sowing_delay_days: 0.0216
+    irrigation_count: 0.0118
+    soil_ph: 0.0617
+    farm_acres: 3.3737
+  most_drifted_feature: farm_acres
+  mae_by_group:
+    Tehsil North: 5.2175
+    Tehsil South: 0.6204
+    Tehsil West: 0.6559
+  worst_served_group: Tehsil North
+  mae_v1_on_check: 2.0687
+  mae_v2_on_check: 0.886
+  decision: promote

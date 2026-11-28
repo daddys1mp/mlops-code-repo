@@ -1,0 +1,43 @@
+{
+  "leaking_column": {
+    "present": true,
+    "column": "yield_from_mandi_receipt",
+    "corr_with_target": 0.9987
+  },
+  "unit_mixup": {
+    "present": true,
+    "column": "fertilizer_kg",
+    "group_value": "Tehsil South",
+    "factor": 1000,
+    "ratio": 1014.1
+  },
+  "sentinel_value": {
+    "present": false,
+    "column": null,
+    "value": null,
+    "count": null
+  },
+  "duplicate_rows": {
+    "present": true,
+    "count": 40
+  },
+  "stuck_sensor": {
+    "present": true,
+    "column": "sowing_delay_days",
+    "value": 11.0,
+    "rows": 108,
+    "start_date": "2026-04-20",
+    "end_date": "2026-05-09"
+  },
+  "target_typos": {
+    "present": false,
+    "count": null,
+    "largest_gap_ratio": 1.05
+  },
+  "spelling_variants": {
+    "present": false,
+    "column": null,
+    "true_levels": null
+  },
+  "n_rows_raw": 1040
+}
