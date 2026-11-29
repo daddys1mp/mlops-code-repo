@@ -55,3 +55,24 @@ def test_json_log_line():
         logger.removeHandler(h)
     rec = json.loads(lines[-1])                     # every log line is valid JSON
     assert rec["event"] == "predict" and "prediction" in rec
+
+
+def test_invalid_prediction_ranges_rejected():
+    invalid_inputs = [
+        {"rainfall_mm": -1},
+        {"rainfall_mm": 5001},
+        {"sowing_delay_days": -1},
+        {"sowing_delay_days": 366},
+        {"irrigation_count": -1},
+        {"irrigation_count": 101},
+        {"soil_ph": -0.1},
+        {"soil_ph": 14.1},
+    ]
+
+    for invalid in invalid_inputs:
+        response = client.post(
+            "/predict",
+            json={**GOOD, **invalid}
+        )
+        assert response.status_code == 422
+
