@@ -54,6 +54,22 @@ kubectl apply -f k8s/
 | target_typos | no | - |
 | spelling_variants | no | - |
 
+
+## API Endpoints
+
+The project provides the following API endpoints:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Checks API service health |
+| POST | `/predict` | Generates wheat yield predictions |
+
+The API can be started locally using:
+
+```bash
+uvicorn app.main:app --port 8000
+```
+
 ## Results
 
 * v1 = ridge regression with a quadratic term in `farm_acres`, picked by MAE on the last 20% of cleaned train.
